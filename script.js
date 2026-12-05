@@ -46,7 +46,6 @@ function applyLang(l){
   document.title = T("title"); renderNews(); renderMods(); renderStats(); renderMap(); updateStatusText();
   try { localStorage.setItem("vc_lang", l); } catch (e) {}
 }
-document.getElementById("language").addEventListener("click", () => applyLang(currentLang === "ru" ? "en" : "ru"));
 
 const CFG = window.VC || {};
 function renderNews(){
@@ -69,20 +68,14 @@ function updateStatusText(){
   updateNick();
 }
 async function refreshStatus(){
-  const ip = CFG.ip || "apply-unaired.gl.joinmc.link";
+  const ip = CFG.ip || "193.163.203.131:31568";
   if (CFG.demo) { lastStatus = {online:true, players:{online:7, max:20, list:["Steve","Alex","Vita","Aero","Gearhead","Cloudy","Engi"].map(n=>({name:n}))}}; updateStatusText(); return; }
-  // Опрашиваем несколько сервисов по очереди и берём первый, который видит сервер «онлайн»
-  // (один сервис может не достучаться из-за IPv6, другой достучится).
-  const norm = j => ({online: j.online, players: j.players && {online: j.players.online, max: j.players.max, list: (j.players.list || []).map(p => ({name: p.name_clean || p.name_raw || p.name}))}});
-  const sources = [
-    async () => { const j = await (await fetch("https://api.mcsrvstat.us/3/" + ip)).json(); if (j.online === undefined) throw 0; return j; },
-    async () => { const j = norm(await (await fetch("https://api.mcstatus.io/v2/status/java/" + ip)).json()); if (j.online === undefined) throw 0; return j; },
-  ];
-  let best = null;
-  for (const src of sources) {
-    try { const j = await src(); if (!best) best = j; if (j.online) { best = j; break; } } catch (e) {}
+  try { const r = await fetch("https://api.mcsrvstat.us/3/" + ip); lastStatus = await r.json(); if (lastStatus.online === undefined) throw 0; }
+  catch (e) {
+    try { const r = await fetch("https://api.mcstatus.io/v2/status/java/" + ip); const j = await r.json();
+      lastStatus = {online: j.online, players: j.players && {online: j.players.online, max: j.players.max, list: (j.players.list || []).map(p => ({name: p.name_clean || p.name_raw}))}}; }
+    catch (e2) { lastStatus = "err"; }
   }
-  lastStatus = best || "err";
   updateStatusText();
 }
 const nickInput = document.getElementById("nickInput"), nickStatus = document.getElementById("nickStatus"), nickAvatar = document.getElementById("nickAvatar");
@@ -98,8 +91,7 @@ try { nickInput.value = localStorage.getItem("vc_nick") || ""; } catch (e) {}
 const donate = document.getElementById("donateBtn");
 if (CFG.donateUrl) donate.href = CFG.donateUrl; else { donate.hidden = true; document.getElementById("donateNote").hidden = false; }
 if (CFG.ip) document.getElementById("serverIp").textContent = CFG.ip;
-let saved = null; try { saved = localStorage.getItem("vc_lang"); } catch (e) {}
-applyLang(saved === "en" ? "en" : "ru"); refreshStatus(); setInterval(refreshStatus, 20000);
+applyLang("ru"); refreshStatus(); setInterval(refreshStatus, 20000);
 
 const menuButton = document.getElementById("menuButton");
 const nav = document.getElementById("nav");
@@ -176,18 +168,25 @@ function renderStats(){
 function renderMap(){
   const url = CFG.mapUrl, f = document.getElementById("mapFrame");
   if (!url) return;
-  const o = document.getElementById("mapOpen"), note = document.getElementById("mapNote");
-  o.href = url; o.hidden = false;
-  // Сайт на https не может вставить внутрь себя карту с адресом http — браузер это блокирует. Тогда даём крупную кнопку.
-  if (location.protocol === "https:" && /^http:\/\//i.test(url)) {
-    f.hidden = true; o.classList.add("big");
-    note.hidden = false; note.setAttribute("data-i18n", "map_http"); note.textContent = translations[currentLang].map_http;
-    return;
-  }
-  o.classList.remove("big");
   if (f.getAttribute("src") !== url) f.src = url;
-  f.hidden = false; note.hidden = true;
+  f.hidden = false; document.getElementById("mapNote").hidden = true;
+  const o = document.getElementById("mapOpen"); o.href = url; o.hidden = false;
 }
-translations.ru.map_http = "Живая карта сервера открывается в новой вкладке.";
-translations.en.map_http = "The live server map opens in a new tab.";
 Object.assign(translations.en,{map_num:"WORLD MAP",map_aside:"LIVE MAP",map_title:"World <em>map.</em>",map_soon:"The map will appear once BlueMap or Dynmap is connected: put its URL in config.js (mapUrl).",map_open:"Open the map in a new tab",stats_num:"STATISTICS",stats_aside:"TOP PLAYERS",stats_title:"Player <em>statistics.</em>",st_player:"PLAYER",st_hours:"HOURS",st_kills:"MOB KILLS",st_deaths:"DEATHS",stats_empty:"No data yet: run UPDATE_STATS.bat on the server computer."});
+
+// Значения из config.js: ссылки Discord, режим работы, данные Radmin VPN, кнопки «Копировать»
+(function () {
+  const C = window.VC || {};
+  document.querySelectorAll("[data-cfg]").forEach(el => { const v = C[el.dataset.cfg]; if (v) el.textContent = v; });
+  document.querySelectorAll("[data-cfg-href]").forEach(el => { const v = C[el.dataset.cfgHref]; if (v) el.href = v; });
+  const sm = document.getElementById("scheduleMeta"); if (sm && C.schedule) sm.hidden = false;
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    if (!C[btn.dataset.copy]) { btn.hidden = true; return; }
+    btn.addEventListener("click", () => {
+      const t = C[btn.dataset.copy];
+      const done = () => showToast("Скопировано: " + t);
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done).catch(() => fallbackCopy(t, done));
+      else fallbackCopy(t, done);
+    });
+  });
+})();

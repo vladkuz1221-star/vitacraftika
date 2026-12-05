@@ -178,3 +178,20 @@ body{height:100svh;overflow:hidden;background:var(--ink);font-family:var(--ui);c
 
 /* карта мира: побольше места под iframe */
 .sheet .map-box iframe{height:min(66svh,620px)}
+
+/* Discord, Radmin VPN, режим работы */
+.header-discord:hover{background:#eef0ff}
+.event-copy .button+.button{margin-left:10px;margin-top:10px}
+.community-card .button+.button{margin-left:10px;margin-top:10px}
+.footer-links{display:flex;gap:20px;flex-wrap:wrap}
+.vpn-box{margin-top:26px;padding:20px;border-radius:var(--r,22px);background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.vpn-tag{margin:0 0 8px;font:700 12px var(--ui);letter-spacing:.12em;color:var(--amber2)}
+.vpn-box h3{margin:0 0 8px;font:600 20px var(--ui)}
+.vpn-text{margin:0 0 14px;font:400 14px/1.6 var(--ui);color:#b8c4d3}
+.vpn-creds{margin:0;display:grid;gap:8px}
+.vpn-creds>div{display:flex;flex-direction:column;gap:6px;padding:12px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.1)}
+.vpn-creds dt{font:700 12px var(--ui);letter-spacing:.1em;text-transform:uppercase;color:#9fb0c4}
+.vpn-creds dd{margin:0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vpn-creds code{font:500 15px Consolas,Menlo,monospace;color:#fff;overflow-wrap:anywhere}
+.copy-mini{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font:600 13px var(--ui);cursor:pointer;transition:.2s}
+.copy-mini:hover{background:#fff;color:var(--ink,#0b1626)}

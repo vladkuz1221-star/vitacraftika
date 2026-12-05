@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://vladkuz1221-star.github.io/vitacraftika/sitemap.xml
