@@ -8,6 +8,8 @@ window.VC = {
   vpnNetwork: "VitaCraftika",             // имя сети
   vpnPassword: "kukuruza",                // пароль сети (виден всем на сайте)
   vpnAddress: "26.237.219.107",           // адрес сервера внутри сети Radmin
+  // Ссылка на скачивание сборки модов. Файл mods.zip лежит в GitHub Releases (в репозиторий он не влезает).
+  modsUrl: "https://github.com/vladkuz1221-star/vitacraftika/releases/latest/download/mods.zip",
   donateUrl: "",   // вставь ссылку на добровольную поддержку (DonationAlerts, Boosty и т.п.)
 };
 // Ссылка на карту мира (BlueMap/Dynmap), например "https://map.example.com". Пусто = блок-заглушка.

@@ -195,3 +195,5 @@ body{height:100svh;overflow:hidden;background:var(--ink);font-family:var(--ui);c
 .vpn-creds code{font:500 15px Consolas,Menlo,monospace;color:#fff;overflow-wrap:anywhere}
 .copy-mini{flex:none;min-height:38px;padding:6px 14px;border-radius:999px;background:none;border:1px solid rgba(255,255,255,.35);color:#fff;font:600 13px var(--ui);cursor:pointer;transition:.2s}
 .copy-mini:hover{background:#fff;color:var(--ink,#0b1626)}
+
+.system-rockets{background:linear-gradient(145deg,#3b2630,#1d1719)}

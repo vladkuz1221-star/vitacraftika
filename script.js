@@ -179,6 +179,7 @@ Object.assign(translations.en,{map_num:"WORLD MAP",map_aside:"LIVE MAP",map_titl
   const C = window.VC || {};
   document.querySelectorAll("[data-cfg]").forEach(el => { const v = C[el.dataset.cfg]; if (v) el.textContent = v; });
   document.querySelectorAll("[data-cfg-href]").forEach(el => { const v = C[el.dataset.cfgHref]; if (v) el.href = v; });
+  if (C.modsUrl) document.querySelectorAll(".mods-button").forEach(a => { a.href = C.modsUrl; });
   const sm = document.getElementById("scheduleMeta"); if (sm && C.schedule) sm.hidden = false;
   document.querySelectorAll("[data-copy]").forEach(btn => {
     if (!C[btn.dataset.copy]) { btn.hidden = true; return; }
